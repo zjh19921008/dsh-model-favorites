@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model Favorites",
+    "description": "Adds a star button to every model in the composer model picker. Click the star to favorite or unfavorite a model; favorited models appear pinned at the top under Favorites in every session. Favorites are stored only in this browser's localStorage and are not written to sessions. Turning the plugin off restores the original model picker."
+  }
+}

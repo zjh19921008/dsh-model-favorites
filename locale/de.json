@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Favoriten-Modelle",
+    "description": "Fügt jedem Modell im Modellauswahlmenü des Eingabefelds eine Sternschaltfläche hinzu. Klicken Sie auf den Stern, um ein Modell zu favorisieren oder die Favorisierung aufzuheben; favorisierte Modelle werden in allen Sitzungen oben in der Gruppe Favoriten angeheftet. Favoriten werden nur im localStorage dieses Browsers gespeichert und nicht in Sitzungen geschrieben. Wenn das Plugin deaktiviert wird, wird die ursprüngliche Modellauswahl wiederhergestellt."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "dsh-model-favorites",
+  "version": "1.0.0",
+  "description": "Favorite models in the composer model picker: star any model and keep favorites pinned at the top of the picker in every session.",
+  "type": "module",
+  "license": "MIT",
+  "author": "zhang.jiahao",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zjh19921008/dsh-model-favorites.git"
+  },
+  "homepage": "https://github.com/zjh19921008/dsh-model-favorites#readme",
+  "bugs": {
+    "url": "https://github.com/zjh19921008/dsh-model-favorites/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "model-favorites"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

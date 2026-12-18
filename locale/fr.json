@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Modèles favoris",
+    "description": "Ajoute un bouton étoile à chaque modèle dans le sélecteur de modèles du compositeur. Cliquez sur l'étoile pour ajouter ou retirer un modèle des favoris ; les modèles favoris sont épinglés en haut dans le groupe Favoris pour toutes les sessions. Les favoris sont uniquement stockés dans le localStorage de ce navigateur et ne sont pas écrits dans les sessions. Désactiver le plugin restaure le sélecteur d'origine."
+  }
+}

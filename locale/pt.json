@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Modelos favoritos",
+    "description": "Adiciona um botão de estrela a cada modelo no seletor de modelos do compositor. Clique na estrela para favoritar ou desfavoritar um modelo; os favoritos ficam fixados no topo, no grupo Favoritos, em todas as sessões. Os favoritos são armazenados apenas no localStorage deste navegador e não são gravados nas sessões. Desativar o plugin restaura o seletor de modelos original."
+  }
+}

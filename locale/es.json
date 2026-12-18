@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Modelos favoritos",
+    "description": "Añade un botón de estrella a cada modelo en el selector de modelos del compositor. Haz clic en la estrella para marcar o desmarcar un modelo como favorito; los favoritos aparecen fijados arriba en el grupo Favoritos en todas las sesiones. Los favoritos solo se guardan en el localStorage de este navegador y no se escriben en las sesiones. Al desactivar el complemento se restaura el selector original."
+  }
+}

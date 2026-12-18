@@ -1,0 +1,33 @@
+# Model Favorites
+
+收藏常用的模型，并在模型选择器中置顶显示。
+
+## 功能
+
+- 在输入框的模型选择器里，每个模型右侧都有一个星标按钮。
+- 点击星标即可收藏或取消收藏；已收藏的模型会出现在选择器最上方的「常用模型」分组中，所有会话生效。
+- 收藏记录保存在当前浏览器的 `localStorage`（键：`dsh-model-favorites/v1`），不上传、不写会话日志、不修改模型配置。
+- 点击模型本体仍然按原有方式切换模型；搜索、推理等级、加载失败提示等原有行为保持不变。
+- 关闭插件后恢复系统原始的模型选择器（已保存的收藏数据保留在浏览器里，重新开启后继续使用）。
+
+## 使用
+
+### 从 GitHub 安装
+
+```bash
+dsh plugin --profile web add github:zjh19921008/dsh-model-favorites
+```
+
+安装后刷新页面，打开输入框的模型选择器即可看到星标。
+
+### 本地安装
+
+安装本目录为本地插件（Plugins → Add plugin 选择本目录，或由 `plugin_manager install_bundle` 安装），刷新页面后打开输入框的模型选择器即可看到星标。
+
+## 兼容性说明
+
+本插件只通过公开的 Slot（`conversation.input.model`）和客户端服务（`modelDirectories`、`sessions`、`locale`）接入，不依赖任何 Harness Client 内部组件模块。若未来的 DSH 版本调整该 Slot 的 owner props 或服务契约，可能需要相应更新。
+
+## 数据与隐私
+
+收藏列表仅存储在当前浏览器的 localStorage 中。若浏览器禁用本地存储，收藏仍在当前页面会话内有效，但刷新后会丢失。
