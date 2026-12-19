@@ -643,16 +643,22 @@ window.__ModuleLoader__.load({
         });
       };
 
+      const modelTooltip = (provider, model) =>
+        provider.id === 'deepseek-account' ? `${model.name}（Code Plan）` : model.name;
+
       const waiting = currentChoice === undefined && state.status === 'loading';
       const modelLabel = waiting ? t('trigger.loading') : (currentChoice?.model.name ?? t('trigger.fallback'));
-      const triggerLabel = effortLabel === undefined ? modelLabel : `${modelLabel} · ${effortLabel}`;
+      const triggerModelTooltip = currentChoice === undefined
+        ? modelLabel
+        : modelTooltip(currentChoice.group.provider, currentChoice.model);
+      const triggerLabel = effortLabel === undefined ? triggerModelTooltip : `${triggerModelTooltip} · ${effortLabel}`;
       const triggerAria = waiting
         ? t('trigger.loading')
         : currentChoice === undefined
           ? t('trigger.selectAria')
           : effortLabel === undefined
-            ? t('trigger.aria', { model: modelLabel })
-            : t('trigger.ariaEffort', { model: modelLabel, effort: effortLabel });
+            ? t('trigger.aria', { model: triggerModelTooltip })
+            : t('trigger.ariaEffort', { model: triggerModelTooltip, effort: effortLabel });
 
       const renderModelLabel = (provider, model, placement, selected) =>
         h(
@@ -809,7 +815,7 @@ window.__ModuleLoader__.load({
                             selected && 'dmf-selected',
                             index === activeModelIndex && 'dmf-optionActive',
                           ),
-                          title: model.name,
+                          title: modelTooltip(provider, model),
                           disabled: busy,
                           onClick: () => {
                             choose({ provider: providerId, model: model.id });
@@ -940,6 +946,9 @@ window.__ModuleLoader__.load({
             type: 'button',
             role: 'menuitem',
             className: 'dmf-cell',
+            title: currentChoice === undefined
+              ? modelLabel
+              : modelTooltip(currentChoice.group.provider, currentChoice.model),
             onClick: () => {
               drill('model');
             },
