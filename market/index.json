@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "title": {
+    "en": "zjh's DSH plugin market",
+    "zh": "zjh 的 DSH 插件市场"
+  },
+  "description": {
+    "en": "Personal plugin market index for DeepSeek Harness, served from GitHub.",
+    "zh": "个人 DeepSeek Harness 插件市场索引，托管于 GitHub。"
+  },
+  "metadata": {
+    "categories": {
+      "productivity": {
+        "title": {
+          "en": "Productivity",
+          "zh": "效率"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-model-favorites",
+      "title": {
+        "en": "Model Favorites",
+        "zh": "常用模型收藏"
+      },
+      "description": {
+        "en": "Star your favorite models and pin them to the top of the model picker. Hover hints mark models covered by a Code Plan.",
+        "zh": "收藏常用模型并在模型选择栏置顶显示；悬停提示标注 Code Plan 覆盖的模型。"
+      },
+      "icon": "../icon.svg",
+      "author": "zjh19921008",
+      "homepage": "https://github.com/zjh19921008/dsh-model-favorites",
+      "repository": {
+        "url": "https://github.com/zjh19921008/dsh-model-favorites"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": ["model", "picker", "favorites", "pin"]
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1797660250,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zjh19921008/dsh-model-favorites",
+            "commit": "4a115554290ebe94069621b989dd19ea6d05589b"
+          }
+        },
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797579122,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zjh19921008/dsh-model-favorites",
+            "commit": "4c3ca7b605b0bdac4512641fdfd45424aca83c9d"
+          }
+        }
+      ]
+    }
+  ]
+}
