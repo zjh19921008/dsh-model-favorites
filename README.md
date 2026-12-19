@@ -13,10 +13,18 @@
 
 ## 使用
 
-### 从 GitHub 安装
+### 从插件市场安装（推荐）
 
-```bash
-dsh plugin --profile web add github:zjh19921008/dsh-model-favorites
+在 DSH 的插件市场（Plugin Market）中添加本仓库的市场索引作为自定义源：
+
+```
+https://raw.githubusercontent.com/zjh19921008/dsh-model-favorites/main/market/index.json
+```
+
+然后在市场中搜索并安装 dsh-model-favorites（当前版本 1.1.0，见 [Releases](https://github.com/zjh19921008/dsh-model-favorites/releases)）。若 raw.githubusercontent.com 无法访问，可改用 jsdelivr 镜像地址：
+
+```
+https://cdn.jsdelivr.net/gh/zjh19921008/dsh-model-favorites@main/market/index.json
 ```
 
 安装后刷新页面，打开输入框的模型选择器即可看到星标。
