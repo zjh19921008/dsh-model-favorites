@@ -26,8 +26,8 @@
         "zh": "常用模型收藏"
       },
       "description": {
-        "en": "Star your favorite models and pin them to the top of the model picker. Hover hints mark models covered by a Code Plan.",
-        "zh": "收藏常用模型并在模型选择栏置顶显示；悬停提示标注 Code Plan 覆盖的模型。"
+        "en": "Star your favorite models and pin them to the top of the model picker. Hover hints show the subscription plan each favorite belongs to.",
+        "zh": "收藏常用模型并在模型选择栏置顶显示；已收藏模型的悬停提示标注其所属套餐名称。"
       },
       "icon": "../icon.svg",
       "author": "zjh19921008",
@@ -40,6 +40,15 @@
         "keywords": ["model", "picker", "favorites", "pin"]
       },
       "versions": [
+        {
+          "version": "1.2.0",
+          "publishTimestamp": 1797668400,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zjh19921008/dsh-model-favorites",
+            "commit": "55310305723a6b2b103538e664a3c7585ec4ab13"
+          }
+        },
         {
           "version": "1.1.0",
           "publishTimestamp": 1797660250,
