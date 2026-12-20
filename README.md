@@ -8,7 +8,7 @@
 - 点击星标即可收藏或取消收藏；已收藏的模型会出现在选择器最上方的「常用模型」分组中，所有会话生效。
 - 收藏记录保存在当前浏览器的 `localStorage`（键：`dsh-model-favorites/v1`），不上传、不写会话日志、不修改模型配置。
 - 点击模型本体仍然按原有方式切换模型；搜索、推理等级、加载失败提示等原有行为保持不变。
-- 鼠标悬停在模型选项、当前模型按钮或根菜单的当前模型值上时，「DeepSeek 账号」分组的模型会提示「模型名（Code Plan）」；其他供应商的模型只显示模型名。模型旁的小版本徽标不会被当作套餐名。
+- 鼠标悬停在模型选项时，已收藏的模型会显示所属套餐名称：`DeepSeek 账号`、`MiniMax Plan`、`OpenCode Go`、`千问 Token Plan`；未收藏模型和其他供应商的模型只显示模型名。输入框上的模型按钮在当前模型已收藏时，提示同样带套餐名。
 - 关闭插件后恢复系统原始的模型选择器（已保存的收藏数据保留在浏览器里，重新开启后继续使用）。
 
 ## 使用
@@ -36,6 +36,17 @@ https://cdn.jsdelivr.net/gh/zjh19921008/dsh-model-favorites@main/market/index.js
 ## 兼容性说明
 
 本插件只通过公开的 Slot（`conversation.input.model`）和客户端服务（`modelDirectories`、`sessions`、`locale`）接入，不依赖任何 Harness Client 内部组件模块。若未来的 DSH 版本调整该 Slot 的 owner props 或服务契约，可能需要相应更新。
+
+## 套餐名称
+
+提示里的套餐名由 `client.js` 顶部的 `PLAN_LABEL_KEYS` 决定：表的键是供应商（route）id，值是 `client.js` 中 `zh` / `en` 词典的键。改套餐名或新增套餐供应商时，改这张表和两个词典即可；不在表里的供应商不会在提示中追加任何后缀。当前映射：
+
+| 供应商 id | 套餐名（中文） | 套餐名（英文） |
+| --- | --- | --- |
+| `deepseek-account` | DeepSeek 账号 | DeepSeek Account |
+| `minimax-cn` | MiniMax Plan | MiniMax Plan |
+| `opencode-go` | OpenCode Go | OpenCode Go |
+| `qwen-token-plan-cn` | 千问 Token Plan | Qwen Token Plan |
 
 ## 数据与隐私
 

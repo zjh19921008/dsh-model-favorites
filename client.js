@@ -9,9 +9,20 @@ window.__ModuleLoader__.load({
     const STORAGE_KEY = 'dsh-model-favorites/v1';
     const FAVORITES_GROUP_ID = '__dsh_model_favorites__';
     const STYLE_ID = 'dsh-model-favorites';
+    // 已收藏模型的提示里显示的套餐名：只列订阅制套餐供应商，其它供应商不追加任何后缀。
+    // 改套餐名或新增供应商时改这张表和下面的 zh / en 词典即可。
+    const PLAN_LABEL_KEYS = {
+      'deepseek-account': 'provider.account',
+      'minimax-cn': 'plan.minimax-cn',
+      'opencode-go': 'plan.opencode-go',
+      'qwen-token-plan-cn': 'plan.qwen-token-plan-cn',
+    };
 
     const zh = {
       'provider.account': 'DeepSeek 账号',
+      'plan.minimax-cn': 'MiniMax Plan',
+      'plan.opencode-go': 'OpenCode Go',
+      'plan.qwen-token-plan-cn': '千问 Token Plan',
       'trigger.fallback': '请选择模型',
       'trigger.loading': '正在加载模型…',
       'trigger.selectAria': '请选择模型',
@@ -38,6 +49,9 @@ window.__ModuleLoader__.load({
     };
     const en = {
       'provider.account': 'DeepSeek Account',
+      'plan.minimax-cn': 'MiniMax Plan',
+      'plan.opencode-go': 'OpenCode Go',
+      'plan.qwen-token-plan-cn': 'Qwen Token Plan',
       'trigger.fallback': 'Select model',
       'trigger.loading': 'Loading models…',
       'trigger.selectAria': 'Select model',
@@ -643,14 +657,25 @@ window.__ModuleLoader__.load({
         });
       };
 
-      const modelTooltip = (provider, model) =>
-        provider.id === 'deepseek-account' ? `${model.name}（Code Plan）` : model.name;
+      // 已收藏模型的提示补上所属套餐名：收藏组里同名模型可能来自不同套餐。
+      const planLabelOf = (providerId) => {
+        const key = PLAN_LABEL_KEYS[providerId];
+        return key === undefined ? undefined : t(key);
+      };
+
+      const modelTooltip = (provider, model, isFavorite = false) => {
+        if (!isFavorite) return model.name;
+        const plan = planLabelOf(provider.id);
+        return plan === undefined ? model.name : `${model.name}（${plan}）`;
+      };
 
       const waiting = currentChoice === undefined && state.status === 'loading';
       const modelLabel = waiting ? t('trigger.loading') : (currentChoice?.model.name ?? t('trigger.fallback'));
+      const currentIsFavorite = currentChoice !== undefined
+        && favoriteSet.has(modelKey(currentChoice.group.id, currentChoice.model.id));
       const triggerModelTooltip = currentChoice === undefined
         ? modelLabel
-        : modelTooltip(currentChoice.group.provider, currentChoice.model);
+        : modelTooltip(currentChoice.group.provider, currentChoice.model, currentIsFavorite);
       const triggerLabel = effortLabel === undefined ? triggerModelTooltip : `${triggerModelTooltip} · ${effortLabel}`;
       const triggerAria = waiting
         ? t('trigger.loading')
@@ -815,7 +840,7 @@ window.__ModuleLoader__.load({
                             selected && 'dmf-selected',
                             index === activeModelIndex && 'dmf-optionActive',
                           ),
-                          title: modelTooltip(provider, model),
+                          title: modelTooltip(provider, model, isFavorite),
                           disabled: busy,
                           onClick: () => {
                             choose({ provider: providerId, model: model.id });
@@ -948,7 +973,7 @@ window.__ModuleLoader__.load({
             className: 'dmf-cell',
             title: currentChoice === undefined
               ? modelLabel
-              : modelTooltip(currentChoice.group.provider, currentChoice.model),
+              : modelTooltip(currentChoice.group.provider, currentChoice.model, currentIsFavorite),
             onClick: () => {
               drill('model');
             },
