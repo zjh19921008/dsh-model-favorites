@@ -41,6 +41,15 @@
       },
       "versions": [
         {
+          "version": "1.2.1",
+          "publishTimestamp": 1798021530,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zjh19921008/dsh-model-favorites",
+            "commit": "3804855e6ceabb9d310f9ca05f6ed835838d1e18"
+          }
+        },
+        {
           "version": "1.2.0",
           "publishTimestamp": 1797668400,
           "source": {

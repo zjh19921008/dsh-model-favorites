@@ -21,7 +21,7 @@
 https://raw.githubusercontent.com/zjh19921008/dsh-model-favorites/main/market/index.json
 ```
 
-然后在市场中搜索并安装 dsh-model-favorites（当前版本 1.1.0，见 [Releases](https://github.com/zjh19921008/dsh-model-favorites/releases)）。若 raw.githubusercontent.com 无法访问，可改用 jsdelivr 镜像地址：
+然后在市场中搜索并安装 dsh-model-favorites（当前版本 1.2.1，见 [Releases](https://github.com/zjh19921008/dsh-model-favorites/releases)）。若 raw.githubusercontent.com 无法访问，可改用 jsdelivr 镜像地址：
 
 ```
 https://cdn.jsdelivr.net/gh/zjh19921008/dsh-model-favorites@main/market/index.json
@@ -36,6 +36,8 @@ https://cdn.jsdelivr.net/gh/zjh19921008/dsh-model-favorites@main/market/index.js
 ## 兼容性说明
 
 本插件只通过公开的 Slot（`conversation.input.model`）和客户端服务（`modelDirectories`、`sessions`、`locale`）接入，不依赖任何 Harness Client 内部组件模块。若未来的 DSH 版本调整该 Slot 的 owner props 或服务契约，可能需要相应更新。
+
+启用期间，本插件的模型菜单不渲染其他插件对 `conversation.input.model.label` / `conversation.input.model.options` 两个子 Slot 的贡献（例如 agent-team 的团队模式开关行）。原因：Slot registry 规定一个子 Slot key 只能被一个 entry 声明，声明权归官方模型选择器，本插件不能再声明（1.2.0 曾因此在启动时报 `already declared`）。禁用本插件后，官方模型菜单立即恢复。
 
 ## 套餐名称
 
