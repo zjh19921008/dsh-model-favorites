@@ -261,7 +261,7 @@ window.__ModuleLoader__.load({
       return h('span', { className: 'dmf-spinner', 'aria-hidden': true });
     }
 
-    function ModelSelect({ locked, available, directory, load, select, resolveText, t, renderSlot }) {
+    function ModelSelect({ locked, available, directory, load, select, resolveText, t }) {
       const state = React.useSyncExternalStore(
         (listener) => directory.subscribe(listener),
         () => directory.getSnapshot(),
@@ -685,40 +685,35 @@ window.__ModuleLoader__.load({
             ? t('trigger.aria', { model: triggerModelTooltip })
             : t('trigger.ariaEffort', { model: triggerModelTooltip, effort: effortLabel });
 
-      const renderModelLabel = (provider, model, placement, selected) =>
+      // 本 entry 不声明 children（见 apply 内注释），因此拿不到宿主的 renderSlot，模型名与徽标自行渲染。
+      // 排布沿用官方 label slot 的 fallback：trigger 里徽标在前，menu/option 里徽标在后。
+      const renderModelLabel = (provider, model, placement) =>
         h(
           'span',
           { 'data-provider-id': provider.id, 'data-model-id': model.id },
-          renderSlot(
-            'conversation.input.model.label',
-            { provider, model, placement, selected },
-            {
-              fallback:
-                model.badge === undefined
-                  ? model.name
+          model.badge === undefined
+            ? model.name
+            : h(
+                'span',
+                { className: 'dmf-badgedName' },
+                placement === 'trigger'
+                  ? h(
+                      React.Fragment,
+                      null,
+                      h('span', { className: 'dmf-badge' }, resolveText(model.badge.text)),
+                      ' ',
+                    )
+                  : null,
+                h('span', { className: 'dmf-badgedNameText' }, model.name),
+                placement === 'trigger'
+                  ? null
                   : h(
-                      'span',
-                      { className: 'dmf-badgedName' },
-                      placement === 'trigger'
-                        ? h(
-                            React.Fragment,
-                            null,
-                            h('span', { className: 'dmf-badge' }, resolveText(model.badge.text)),
-                            ' ',
-                          )
-                        : null,
-                      h('span', { className: 'dmf-badgedNameText' }, model.name),
-                      placement === 'trigger'
-                        ? null
-                        : h(
-                            React.Fragment,
-                            null,
-                            ' ',
-                            h('span', { className: 'dmf-badge' }, resolveText(model.badge.text)),
-                          ),
+                      React.Fragment,
+                      null,
+                      ' ',
+                      h('span', { className: 'dmf-badge' }, resolveText(model.badge.text)),
                     ),
-            },
-          ),
+              ),
         );
 
       let itemIndex = 0;
@@ -852,7 +847,7 @@ window.__ModuleLoader__.load({
                           h(
                             'span',
                             { className: 'dmf-modelName' },
-                            renderModelLabel(provider, model, 'option', selected),
+                            renderModelLabel(provider, model, 'option'),
                           ),
                         ),
                         h(
@@ -984,7 +979,7 @@ window.__ModuleLoader__.load({
             { className: 'dmf-cellValue' },
             currentChoice === undefined
               ? modelLabel
-              : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'menu', true),
+              : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'menu'),
           ),
           h(Icon, { name: 'chevron-right', className: 'dmf-cellChevron', size: 12 }),
         ),
@@ -1009,18 +1004,9 @@ window.__ModuleLoader__.load({
           ),
         );
       }
-      rootCellArgs.push(
-        renderSlot('conversation.input.model.options', {
-          locked: locked || busy,
-          dismiss: () => {
-            close();
-            triggerRef.current?.focus();
-          },
-          reportFailure: (message) => {
-            setActionError(message);
-          },
-        }),
-      );
+      // 官方入口会把 conversation.input.model.options 的贡献（其他插件追加的菜单项）渲染在根菜单末尾。
+      // 本 entry 不声明 children，宿主不会给它 renderSlot，这些贡献在收藏菜单里无法渲染——这是不与官方
+      // entry 争抢 children 声明权的代价（见 apply 内注释）。
       }
 
       const actionNotice =
@@ -1094,7 +1080,7 @@ window.__ModuleLoader__.load({
             { className: 'dmf-triggerLabel' },
             currentChoice === undefined
               ? modelLabel
-              : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'trigger', true),
+              : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'trigger'),
           ),
           effortLabel !== undefined ? h('span', { className: 'dmf-triggerEffort' }, effortLabel) : null,
           busy
@@ -1125,15 +1111,20 @@ window.__ModuleLoader__.load({
         ctx.inject(['slots', 'modelDirectories'], (scope) => {
           const models = scope.modelDirectories;
           const sessions = scope.sessions;
+          // 官方 dsh-client-ui-model-selection 以默认 priority 0 注册 conversation.input.model，
+          // 并在同一次 register 里声明 children（conversation.input.model.label / .options）。
+          // slot registry 规定一个 child key 全局只能被一个 entry 声明：第二份声明会让 register 抛
+          // "slot ... is already declared (by an entry in ...)"，抛错的注册还会被 slots.inject 永久 retire。
+          // 所以这里用更小的 priority 盖过官方 entry（single slot 取 priority 数值最小者），并且
+          // 绝不声明 children、也不往两个子 slot 里注册任何东西——模型名与菜单项全部由 ModelSelect 自绘。
+          // 代价：启用期间模型菜单里看不到第三方对 label/options 子 slot 的贡献（例如 agent-team 的
+          // 团队模式开关行）；官方 entry 始终存活，禁用本插件后官方菜单立即恢复。
           scope.slots.inject('conversation.input.model', () =>
             scope.slots.register(
               {
                 name: 'conversation.input.model',
+                priority: -10,
                 locale: NS,
-                children: {
-                  'conversation.input.model.label': { kind: 'single', scope: 'session', inline: true },
-                  'conversation.input.model.options': { kind: 'list', scope: 'session' },
-                },
                 inject: (sessionId) => {
                   const directory = models.directoryFor(sessionId);
                   const available = sessions.subagentAddress(sessionId) === undefined;
