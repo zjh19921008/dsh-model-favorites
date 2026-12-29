@@ -41,6 +41,15 @@
       },
       "versions": [
         {
+          "version": "1.4.0",
+          "publishTimestamp": 1798600000,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zjh19921008/dsh-star-models",
+            "commit": "093c4dc9575ca4bd4eaef02e75fe48bd37ba6b1b"
+          }
+        },
+        {
           "version": "1.3.0",
           "publishTimestamp": 1798534527,
           "source": {
