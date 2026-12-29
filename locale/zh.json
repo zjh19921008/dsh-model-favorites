@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "模型收藏",
-    "description": "在输入框的模型选择器里为每个模型添加星标按钮。点击星标即可收藏或取消收藏；已收藏的模型会置顶显示在「常用模型」分组中，所有会话生效。悬停已收藏模型会显示它所属的套餐（DeepSeek 账号 / MiniMax Plan / OpenCode Go / 千问 Token Plan）。收藏只写入当前浏览器的 localStorage（dsh-model-favorites/v1），不上传、不写会话日志、不修改模型配置。本插件通过公开 Slot 接管输入框的模型选择器（依赖官方 dsh-client-ui-model-selection），禁用后立即恢复官方模型选择器；启用期间模型菜单不渲染其他插件对 label / options 子 Slot 的贡献（例如 agent-team 的团队模式开关行）。",
+    "description": "在输入框的模型选择器里为每个模型添加星标按钮。点击星标即可收藏或取消收藏；已收藏的模型会置顶显示在「常用模型」分组中，所有会话生效。悬停已收藏模型会显示它所属的套餐（DeepSeek 账号 / MiniMax Plan / OpenCode Go / 千问 Token Plan）。收藏只写入当前浏览器的 localStorage（dsh-star-models/v1），不上传、不写会话日志、不修改模型配置。本插件通过公开 Slot 接管输入框的模型选择器（依赖官方 dsh-client-ui-model-selection），禁用后立即恢复官方模型选择器；启用期间模型菜单不渲染其他插件对 label / options 子 Slot 的贡献（例如 agent-team 的团队模式开关行）。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

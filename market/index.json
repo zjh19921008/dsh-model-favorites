@@ -20,20 +20,20 @@
   },
   "plugins": [
     {
-      "name": "dsh-model-favorites",
+      "name": "dsh-star-models",
       "title": {
         "en": "Model Favorites",
         "zh": "常用模型收藏"
       },
       "description": {
-        "en": "Star your favorite models and pin them to the top of the model picker. Hover hints name the plan each favorite belongs to. Favorites live only in this browser's localStorage, never in sessions. The plugin takes over the official model picker, so while it is enabled other plugins' contributions to the model menu's label / options child slots are not rendered.",
-        "zh": "收藏常用模型并在模型选择栏置顶显示；已收藏模型的悬停提示标注其所属套餐名称。收藏只存在浏览器 localStorage，不上传、不写会话。插件接管官方模型选择器，启用期间模型菜单不渲染其他插件对 label / options 子 Slot 的贡献。"
+        "en": "Star your favorite models and pin them to the top of the model picker. Hover hints name the plan each favorite belongs to. Favorites live only in this browser's localStorage, never in sessions. The plugin takes over the official model picker, so while it is enabled other plugins' contributions to the model menu's label / options child slots are not rendered. The picker interaction design references OpenChamber's model picker (MIT).",
+        "zh": "收藏常用模型并在模型选择栏置顶显示；已收藏模型的悬停提示标注其所属套餐名称。收藏只存在浏览器 localStorage，不上传、不写会话。插件接管官方模型选择器，启用期间模型菜单不渲染其他插件对 label / options 子 Slot 的贡献。模型选择器的交互设计参考 OpenChamber 的模型选择器（MIT）。"
       },
       "icon": "../icon.svg",
       "author": "zjh19921008",
-      "homepage": "https://github.com/zjh19921008/dsh-model-favorites",
+      "homepage": "https://github.com/zjh19921008/dsh-star-models",
       "repository": {
-        "url": "https://github.com/zjh19921008/dsh-model-favorites"
+        "url": "https://github.com/zjh19921008/dsh-star-models"
       },
       "metadata": {
         "category": "productivity",
@@ -45,7 +45,7 @@
           "publishTimestamp": 1798534527,
           "source": {
             "type": "git",
-            "url": "https://github.com/zjh19921008/dsh-model-favorites",
+            "url": "https://github.com/zjh19921008/dsh-star-models",
             "commit": "46af4b69464ed9d670b1a603918f07721379273a"
           }
         },
@@ -54,7 +54,7 @@
           "publishTimestamp": 1798021530,
           "source": {
             "type": "git",
-            "url": "https://github.com/zjh19921008/dsh-model-favorites",
+            "url": "https://github.com/zjh19921008/dsh-star-models",
             "commit": "3804855e6ceabb9d310f9ca05f6ed835838d1e18"
           }
         },
@@ -63,7 +63,7 @@
           "publishTimestamp": 1797668400,
           "source": {
             "type": "git",
-            "url": "https://github.com/zjh19921008/dsh-model-favorites",
+            "url": "https://github.com/zjh19921008/dsh-star-models",
             "commit": "55310305723a6b2b103538e664a3c7585ec4ab13"
           }
         },
@@ -72,7 +72,7 @@
           "publishTimestamp": 1797660250,
           "source": {
             "type": "git",
-            "url": "https://github.com/zjh19921008/dsh-model-favorites",
+            "url": "https://github.com/zjh19921008/dsh-star-models",
             "commit": "4a115554290ebe94069621b989dd19ea6d05589b"
           }
         },
@@ -81,7 +81,7 @@
           "publishTimestamp": 1797579122,
           "source": {
             "type": "git",
-            "url": "https://github.com/zjh19921008/dsh-model-favorites",
+            "url": "https://github.com/zjh19921008/dsh-star-models",
             "commit": "4c3ca7b605b0bdac4512641fdfd45424aca83c9d"
           }
         }

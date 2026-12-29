@@ -1,4 +1,4 @@
-# 模型收藏
+# 常用模型收藏（dsh-star-models）
 
 在输入框的模型选择器里收藏常用模型，并把它们置顶显示在「常用模型」分组中。所有会话通用。
 
@@ -24,25 +24,29 @@
 
 ## 数据与隐私
 
-- 收藏列表只写入当前浏览器的 `localStorage`，键名 `dsh-model-favorites/v1`。
+- 收藏列表只写入当前浏览器的 `localStorage`，键名 `dsh-star-models/v1`。
 - 不上传服务器、不写会话日志、不修改模型配置、不新增任何网络请求。
 - 若浏览器禁用本地存储，收藏在当前页面会话内仍有效，但刷新后会丢失。
 - 清除站点数据会一并清掉收藏列表。
+
+## 参考与致谢
+
+模型选择器的交互设计（模型旁的星标收藏 + 置顶「常用模型」分组）参考了 [OpenChamber](https://github.com/openchamber/openchamber) 的模型选择器（MIT 许可）。本插件代码为独立实现；本仓库与插件市场条目里的主页链接均指向本项目自己。
 
 ## 安装
 
 在 DSH 的插件市场（Plugin Market）中把本仓库的市场索引添加为自定义源：
 
 ```
-https://raw.githubusercontent.com/zjh19921008/dsh-model-favorites/main/market/index.json
+https://raw.githubusercontent.com/zjh19921008/dsh-star-models/main/market/index.json
 ```
 
 raw 不可达时改用镜像地址：
 
 ```
-https://cdn.jsdelivr.net/gh/zjh19921008/dsh-model-favorites@main/market/index.json
+https://cdn.jsdelivr.net/gh/zjh19921008/dsh-star-models@main/market/index.json
 ```
 
 安装后刷新页面，打开输入框的模型选择器即可看到星标。也可以把本目录作为本地插件安装（Plugins → Add plugin）。
 
-仓库主页与完整说明：https://github.com/zjh19921008/dsh-model-favorites#readme
+仓库主页与完整说明：https://github.com/zjh19921008/dsh-star-models#readme

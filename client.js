@@ -1,14 +1,14 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-model-favorites',
+  id: 'dsh-star-models',
   factory(require) {
     const React = require('react');
     const ReactDOM = require('react-dom');
     const h = React.createElement;
 
     const NS = 'modelFavorites';
-    const STORAGE_KEY = 'dsh-model-favorites/v1';
-    const FAVORITES_GROUP_ID = '__dsh_model_favorites__';
-    const STYLE_ID = 'dsh-model-favorites';
+    const STORAGE_KEY = 'dsh-star-models/v1';
+    const FAVORITES_GROUP_ID = '__dsh_star_models__';
+    const STYLE_ID = 'dsh-star-models';
     // 已收藏模型的提示里显示的套餐名：只列订阅制套餐供应商，其它供应商不追加任何后缀。
     // 改套餐名或新增供应商时改这张表和下面的 zh / en 词典即可。
     const PLAN_LABEL_KEYS = {
@@ -147,7 +147,7 @@ window.__ModuleLoader__.load({
       if (typeof document === 'undefined') return;
       if (document.querySelector('style[data-plugin-css=' + JSON.stringify(STYLE_ID) + ']') !== null) return;
       const style = document.createElement('style');
-      style.dataset.plugin = 'dsh-model-favorites';
+      style.dataset.plugin = 'dsh-star-models';
       style.dataset.pluginCss = STYLE_ID;
       style.textContent = CSS;
       document.head.appendChild(style);
@@ -1104,10 +1104,10 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      name: 'dsh-model-favorites',
+      name: 'dsh-star-models',
       inject: ['locale', 'sessions', 'slots'],
       apply(ctx) {
-        ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-model-favorites: dictionaries');
+        ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-star-models: dictionaries');
         ctx.inject(['slots', 'modelDirectories'], (scope) => {
           const models = scope.modelDirectories;
           const sessions = scope.sessions;

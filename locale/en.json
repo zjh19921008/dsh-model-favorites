@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Model Favorites",
-    "description": "Adds a star button to every model in the composer model picker. Click the star to favorite or unfavorite a model; favorited models are pinned at the top under Favorites in every session. Hovering a favorited model shows the plan it belongs to (DeepSeek Account / MiniMax Plan / OpenCode Go / Qwen Token Plan). Favorites are written only to this browser's localStorage (dsh-model-favorites/v1): never uploaded, never written into sessions, and never changing model configuration. This plugin takes over the composer's model picker through a public slot (it relies on the official dsh-client-ui-model-selection); disabling it restores the official picker immediately, and while it is enabled the model menu does not render other plugins' contributions to the label / options child slots (such as agent-team's team-mode row).",
+    "description": "Adds a star button to every model in the composer model picker. Click the star to favorite or unfavorite a model; favorited models are pinned at the top under Favorites in every session. Hovering a favorited model shows the plan it belongs to (DeepSeek Account / MiniMax Plan / OpenCode Go / Qwen Token Plan). Favorites are written only to this browser's localStorage (dsh-star-models/v1): never uploaded, never written into sessions, and never changing model configuration. This plugin takes over the composer's model picker through a public slot (it relies on the official dsh-client-ui-model-selection); disabling it restores the official picker immediately, and while it is enabled the model menu does not render other plugins' contributions to the label / options child slots (such as agent-team's team-mode row).",
     "detail": "docs/DETAIL.md"
   }
 }

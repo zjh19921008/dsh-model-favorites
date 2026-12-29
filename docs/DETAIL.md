@@ -1,4 +1,4 @@
-# Model Favorites
+# Star Models (dsh-star-models)
 
 Favorite the models you use often in the composer model picker, and pin them to the top of the menu under Favorites. Favorites apply to every session.
 
@@ -24,25 +24,29 @@ The reason is the slot registry: one child slot key can be declared by only one 
 
 ## Data and privacy
 
-- The favorites list is written only to this browser's `localStorage`, under the key `dsh-model-favorites/v1`.
+- The favorites list is written only to this browser's `localStorage`, under the key `dsh-star-models/v1`.
 - Nothing is uploaded, nothing is written into sessions, no model configuration is changed, and no new network request is made.
 - If the browser blocks local storage, favorites still work for the current page session but are lost on reload.
 - Clearing site data clears the favorites list as well.
+
+## Credits
+
+The picker interaction design (a star button next to each model plus a pinned Favorites group) references the model picker of [OpenChamber](https://github.com/openchamber/openchamber) (MIT licensed). The implementation in this repository is independent, and both the repository and the homepage link of the plugin market entry point at this project only.
 
 ## Installation
 
 Add this repository's market index as a custom source in DSH's Plugin Market:
 
 ```
-https://raw.githubusercontent.com/zjh19921008/dsh-model-favorites/main/market/index.json
+https://raw.githubusercontent.com/zjh19921008/dsh-star-models/main/market/index.json
 ```
 
 When raw.githubusercontent.com is unreachable, use the mirror:
 
 ```
-https://cdn.jsdelivr.net/gh/zjh19921008/dsh-model-favorites@main/market/index.json
+https://cdn.jsdelivr.net/gh/zjh19921008/dsh-star-models@main/market/index.json
 ```
 
 After the install, reload the page and open the composer's model picker to see the stars. The repository can also be installed as a local plugin (Plugins → Add plugin).
 
-Repository and full documentation: https://github.com/zjh19921008/dsh-model-favorites#readme
+Repository and full documentation: https://github.com/zjh19921008/dsh-star-models#readme
