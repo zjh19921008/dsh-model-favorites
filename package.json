@@ -1,7 +1,7 @@
 {
   "name": "dsh-model-favorites",
-  "version": "1.2.1",
-  "description": "Favorite models in the composer model picker: star any model and keep favorites pinned at the top of the picker in every session.",
+  "version": "1.3.0",
+  "description": "Favorite models in the composer model picker: star any model and keep favorites pinned at the top of the picker in every session. 收藏常用模型并在模型选择器置顶显示：已收藏模型固定在「常用模型」分组顶部，悬停提示标注所属套餐名；收藏只保存在浏览器 localStorage，不上传、不写会话；插件接管官方模型选择器，启用期间模型菜单不渲染其他插件对 label / options 子 Slot 的贡献。",
   "type": "module",
   "license": "MIT",
   "author": "zhang.jiahao",
@@ -30,6 +30,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
+    "docs",
     "README.md"
   ],
   "dsh": {

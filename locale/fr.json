@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Modèles favoris",
-    "description": "Ajoute un bouton étoile à chaque modèle dans le sélecteur de modèles du compositeur. Cliquez sur l'étoile pour ajouter ou retirer un modèle des favoris ; les modèles favoris sont épinglés en haut dans le groupe Favoris pour toutes les sessions. Les favoris sont uniquement stockés dans le localStorage de ce navigateur et ne sont pas écrits dans les sessions. Désactiver le plugin restaure le sélecteur d'origine."
+    "description": "Ajoute un bouton étoile à chaque modèle dans le sélecteur de modèles du compositeur. Cliquez sur l'étoile pour ajouter ou retirer un modèle des favoris ; les modèles favoris sont épinglés en haut dans le groupe Favoris pour toutes les sessions. L'infobulle d'un modèle favori indique l'abonnement auquel il appartient (DeepSeek Account / MiniMax Plan / OpenCode Go / Qwen Token Plan). Les favoris sont écrits uniquement dans le localStorage de ce navigateur (dsh-model-favorites/v1) : ils ne sont jamais envoyés, jamais inscrits dans les sessions et ne modifient jamais la configuration des modèles. Le plugin prend en charge le sélecteur de modèles du compositeur via un slot public (il s'appuie sur le dsh-client-ui-model-selection officiel) ; sa désactivation restaure immédiatement le sélecteur officiel et, tant qu'il est actif, le menu des modèles n'affiche pas les contributions des autres plugins aux sous-slots label / options (par exemple la ligne de mode équipe de agent-team)."
   }
 }

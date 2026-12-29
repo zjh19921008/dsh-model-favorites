@@ -2,6 +2,15 @@
 
 收藏常用的模型，并在模型选择器中置顶显示。
 
+## 中文备注
+
+- **与官方模型选择器的关系**：本插件通过公开 Slot（`conversation.input.model`）接管输入框的模型选择器，依赖官方客户端组件 `dsh-client-ui-model-selection`；禁用插件即恢复官方模型选择器，收藏数据仍留在浏览器里。
+- **套餐名提示**：悬停已收藏的模型会显示它所属的套餐：`DeepSeek 账号`、`MiniMax Plan`、`OpenCode Go`、`千问 Token Plan`；未收藏的模型只显示模型名。
+- **数据与隐私**：收藏列表只写入当前浏览器的 `localStorage`（键：`dsh-model-favorites/v1`），不上传、不写会话日志、不修改模型配置、不新增网络请求。
+- **已知限制**：启用期间模型菜单不渲染其他插件对 `conversation.input.model.label` / `conversation.input.model.options` 子 Slot 的贡献（例如 agent-team 的团队模式开关行）——Slot registry 规定一个子 Slot key 只能被一个 entry 声明，声明权归官方模型选择器。禁用本插件后立即恢复官方模型菜单。
+
+插件详情页另有完整说明：`docs/DETAIL.zh.md`（中文）、`docs/DETAIL.md`（English）。
+
 ## 功能
 
 - 在输入框的模型选择器里，每个模型右侧都有一个星标按钮。
@@ -21,7 +30,7 @@
 https://raw.githubusercontent.com/zjh19921008/dsh-model-favorites/main/market/index.json
 ```
 
-然后在市场中搜索并安装 dsh-model-favorites（当前版本 1.2.1，见 [Releases](https://github.com/zjh19921008/dsh-model-favorites/releases)）。若 raw.githubusercontent.com 无法访问，可改用 jsdelivr 镜像地址：
+然后在市场中搜索并安装 dsh-model-favorites（当前版本 1.3.0，见 [Releases](https://github.com/zjh19921008/dsh-model-favorites/releases)）。若 raw.githubusercontent.com 无法访问，可改用 jsdelivr 镜像地址：
 
 ```
 https://cdn.jsdelivr.net/gh/zjh19921008/dsh-model-favorites@main/market/index.json
